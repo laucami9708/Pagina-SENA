@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduRed+ | Plataforma Educativa Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{
+  --g1:#1B5E20;--g2:#2E7D32;--g3:#4CAF50;--gl:#E8F5E9;--gm:#C8E6C9;
+  --amber:#FF8F00;--ambl:#FFF8E1;
+  --dark:#212121;--gray:#424242;--lgray:#757575;--xgray:#F5F5F5;
+  --white:#fff;--radius:12px;--shadow:0 4px 20px rgba(0,0,0,.1);
+  --transition:all .3s ease;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Roboto',sans-serif;color:var(--gray);background:var(--white)}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;width:100%;background:var(--g1);z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.85rem 2.5rem;box-shadow:0 2px 12px rgba(0,0,0,.3)}
+.nav-brand{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+.nav-brand .logo{width:38px;height:38px;background:var(--g3);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.nav-brand span{font-family:'Poppins',sans-serif;font-size:1.35rem;font-weight:700;color:var(--white)}
+.nav-brand sup{font-size:.65rem;color:var(--gm);vertical-align:super}
+.nav-links{display:flex;list-style:none;gap:1.8rem}
+.nav-links a{color:var(--gm);text-decoration:none;font-size:.9rem;font-weight:500;
+  transition:var(--transition);padding:.3rem 0;border-bottom:2px solid transparent}
+.nav-links a:hover,.nav-links a.active{color:var(--white);border-bottom-color:var(--g3)}
+.nav-cta{background:var(--g3);color:var(--white)!important;padding:.5rem 1.2rem!important;
+  border-radius:25px!important;border-bottom:none!important}
+.hamburger{display:none;flex-direction:column;cursor:pointer;gap:5px}
+.hamburger span{width:24px;height:2px;background:var(--white);transition:var(--transition)}
+
+/* ── HERO ── */
+#hero{min-height:100vh;background:linear-gradient(135deg,var(--g1) 0%,var(--g2) 60%,var(--g3) 100%);
+  display:flex;align-items:center;padding:6rem 2.5rem 3rem;position:relative;overflow:hidden}
+#hero::before{content:'';position:absolute;top:-20%;right:-10%;width:500px;height:500px;
+  background:radial-gradient(circle,rgba(76,175,80,.25) 0%,transparent 70%);border-radius:50%}
+#hero::after{content:'';position:absolute;bottom:-15%;left:-5%;width:350px;height:350px;
+  background:radial-gradient(circle,rgba(255,255,255,.07) 0%,transparent 70%);border-radius:50%}
+.hero-content{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.hero-text h1{font-family:'Poppins',sans-serif;font-size:3.2rem;font-weight:800;
+  color:var(--white);line-height:1.15;margin-bottom:1.2rem}
+.hero-text h1 span{color:var(--gm)}
+.hero-text p{font-size:1.1rem;color:var(--gm);line-height:1.7;margin-bottom:2rem}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.85rem 2rem;border-radius:30px;font-weight:600;
+  text-decoration:none;transition:var(--transition);font-size:.95rem;cursor:pointer;border:none}
+.btn-primary{background:var(--white);color:var(--g2)}
+.btn-primary:hover{background:var(--gm);transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.btn-secondary{background:transparent;color:var(--white);border:2px solid rgba(255,255,255,.5)}
+.btn-secondary:hover{background:rgba(255,255,255,.1);border-color:var(--white)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.stat-card{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  border-radius:var(--radius);padding:1.1rem;text-align:center;backdrop-filter:blur(8px)}
+.stat-card .num{font-family:'Poppins',sans-serif;font-size:1.9rem;font-weight:700;color:var(--white)}
+.stat-card .lbl{font-size:.78rem;color:var(--gm);margin-top:.2rem}
+.hero-visual{position:relative;z-index:1}
+.browser-mock{background:var(--white);border-radius:12px;overflow:hidden;
+  box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.browser-bar{background:#f0f0f0;padding:.6rem 1rem;display:flex;align-items:center;gap:.5rem}
+.dot{width:11px;height:11px;border-radius:50%}
+.dot.r{background:#ef5350}.dot.y{background:#ffc107}.dot.g{background:#4caf50}
+.url-bar{flex:1;background:var(--white);border-radius:20px;padding:.3rem .8rem;
+  font-size:.72rem;color:var(--lgray);display:flex;align-items:center;gap:.4rem}
+.browser-content{background:var(--g2);padding:2rem;text-align:center;min-height:220px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center}
+.browser-content h3{color:var(--white);font-family:'Poppins',sans-serif;font-size:1.3rem;margin-bottom:.5rem}
+.browser-content p{color:var(--gm);font-size:.85rem;margin-bottom:1.2rem}
+.mini-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;width:100%}
+.mini-card{background:rgba(255,255,255,.12);border-radius:8px;padding:.6rem;
+  font-size:.72rem;color:var(--white);text-align:center}
+
+/* ── SECTIONS ── */
+section{padding:5rem 2.5rem}
+.section-header{text-align:center;margin-bottom:3.5rem}
+.section-tag{display:inline-block;background:var(--gl);color:var(--g2);
+  padding:.35rem 1rem;border-radius:20px;font-size:.8rem;font-weight:600;margin-bottom:.8rem}
+.section-header h2{font-family:'Poppins',sans-serif;font-size:2.2rem;font-weight:700;
+  color:var(--g1);margin-bottom:.8rem}
+.section-header p{font-size:1rem;color:var(--lgray);max-width:580px;margin:0 auto;line-height:1.7}
+.container{max-width:1100px;margin:0 auto}
+
+/* ── ABOUT ── */
+#about{background:var(--xgray)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.about-text h3{font-family:'Poppins',sans-serif;font-size:1.6rem;font-weight:700;color:var(--g1);margin-bottom:1rem}
+.about-text p{line-height:1.75;color:var(--gray);margin-bottom:1rem}
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem}
+.value-card{background:var(--white);border-radius:var(--radius);padding:1.2rem;text-align:center;
+  box-shadow:var(--shadow);border-top:3px solid var(--g3)}
+.value-card i{font-size:1.6rem;color:var(--g2);margin-bottom:.5rem}
+.value-card h4{font-size:.88rem;font-weight:600;color:var(--g1)}
+.about-img{background:linear-gradient(135deg,var(--g1),var(--g3));border-radius:var(--radius);
+  min-height:350px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:var(--white);text-align:center;padding:2rem;box-shadow:var(--shadow)}
+.about-img .big-icon{font-size:4rem;margin-bottom:1rem}
+.about-img h3{font-family:'Poppins',sans-serif;font-size:1.3rem}
+.about-img p{color:var(--gm);font-size:.9rem;margin-top:.5rem}
+
+/* ── RESOURCES ── */
+#resources{background:var(--white)}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem;justify-content:center}
+.tab{padding:.5rem 1.4rem;border-radius:25px;border:2px solid var(--gm);background:var(--white);
+  color:var(--g2);cursor:pointer;font-weight:500;font-size:.88rem;transition:var(--transition)}
+.tab.active,.tab:hover{background:var(--g2);color:var(--white);border-color:var(--g2)}
+.resources-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.5rem}
+.resource-card{background:var(--white);border-radius:var(--radius);padding:1.5rem;
+  box-shadow:var(--shadow);border-left:4px solid var(--g3);transition:var(--transition)}
+.resource-card:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(0,0,0,.14)}
+.resource-card .icon{width:45px;height:45px;background:var(--gl);border-radius:10px;
+  display:flex;align-items:center;justify-content:center;margin-bottom:.9rem}
+.resource-card .icon i{color:var(--g2);font-size:1.2rem}
+.resource-card h4{font-weight:600;font-size:.95rem;color:var(--dark);margin-bottom:.4rem}
+.resource-card p{font-size:.82rem;color:var(--lgray);line-height:1.5;margin-bottom:.9rem}
+.resource-card .download-btn{display:inline-flex;align-items:center;gap:.4rem;
+  color:var(--g2);font-size:.82rem;font-weight:600;text-decoration:none;
+  padding:.4rem .9rem;border:1.5px solid var(--g3);border-radius:20px;transition:var(--transition)}
+.resource-card .download-btn:hover{background:var(--g2);color:var(--white);border-color:var(--g2)}
+
+/* ── NEWS ── */
+#news{background:var(--gl)}
+.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.8rem}
+.news-card{background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:var(--transition)}
+.news-card:hover{transform:translateY(-4px);box-shadow:0 12px 35px rgba(0,0,0,.14)}
+.news-img{height:160px;display:flex;align-items:center;justify-content:center;font-size:3.5rem}
+.news-body{padding:1.3rem}
+.news-tag{display:inline-block;background:var(--gl);color:var(--g2);
+  font-size:.72rem;font-weight:600;padding:.2rem .7rem;border-radius:12px;margin-bottom:.6rem}
+.news-body h3{font-family:'Poppins',sans-serif;font-size:1rem;font-weight:600;
+  color:var(--dark);margin-bottom:.5rem;line-height:1.4}
+.news-body p{font-size:.83rem;color:var(--lgray);line-height:1.6}
+.news-meta{font-size:.78rem;color:var(--lgray);margin-top:.8rem;
+  display:flex;align-items:center;gap:.4rem}
+
+/* ── GALLERY ── */
+#gallery{background:var(--white)}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem}
+.gallery-item{border-radius:var(--radius);overflow:hidden;cursor:pointer;
+  aspect-ratio:1;display:flex;align-items:center;justify-content:center;
+  font-size:3rem;transition:var(--transition);position:relative}
+.gallery-item:hover{transform:scale(1.04);box-shadow:var(--shadow)}
+.gallery-label{position:absolute;bottom:0;left:0;right:0;background:rgba(27,94,32,.85);
+  color:var(--white);font-size:.75rem;text-align:center;padding:.4rem;
+  transform:translateY(100%);transition:var(--transition)}
+.gallery-item:hover .gallery-label{transform:translateY(0)}
+
+/* ── CALENDAR/CITAS ── */
+#citas{background:var(--xgray)}
+.citas-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
+.calendar-widget{background:var(--white);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow)}
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.cal-header h3{font-family:'Poppins',sans-serif;font-size:1rem;color:var(--g1)}
+.cal-nav{background:var(--gl);border:none;border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:.9rem;color:var(--g2)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.cal-day-name{font-size:.7rem;font-weight:600;color:var(--lgray);padding:.3rem 0}
+.cal-day{font-size:.78rem;padding:.4rem .2rem;border-radius:6px;cursor:pointer;transition:var(--transition)}
+.cal-day:hover,.cal-day.selected{background:var(--g2);color:var(--white)}
+.cal-day.today{background:var(--gl);color:var(--g2);font-weight:700}
+.cal-day.has-event{position:relative}.cal-day.has-event::after{content:'';
+  position:absolute;bottom:2px;left:50%;transform:translateX(-50%);
+  width:4px;height:4px;background:var(--amber);border-radius:50%}
+
+/* ── CONTACT FORM ── */
+#contact{background:var(--g1)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:3rem;align-items:start}
+.contact-info h3{font-family:'Poppins',sans-serif;color:var(--white);font-size:1.5rem;margin-bottom:1rem}
+.contact-info p{color:var(--gm);line-height:1.7;margin-bottom:1.5rem}
+.contact-item{display:flex;align-items:center;gap:.8rem;color:var(--gm);margin-bottom:1rem;font-size:.9rem}
+.contact-item i{color:var(--g3);font-size:1.1rem;width:20px}
+.social-links{display:flex;gap:.8rem;margin-top:1.5rem}
+.social-link{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.1);
+  display:flex;align-items:center;justify-content:center;color:var(--white);
+  text-decoration:none;font-size:1rem;transition:var(--transition);border:1px solid rgba(255,255,255,.2)}
+.social-link:hover{background:var(--g3);border-color:var(--g3);transform:translateY(-2px)}
+.form-card{background:var(--white);border-radius:var(--radius);padding:2rem;box-shadow:var(--shadow)}
+.form-card h3{font-family:'Poppins',sans-serif;color:var(--g1);margin-bottom:1.5rem;font-size:1.2rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-group{margin-bottom:1.2rem}
+.form-group label{display:block;font-size:.85rem;font-weight:600;color:var(--gray);margin-bottom:.4rem}
+.form-group input,.form-group select,.form-group textarea{width:100%;
+  padding:.75rem 1rem;border:1.5px solid #e0e0e0;border-radius:8px;
+  font-size:.9rem;font-family:'Roboto',sans-serif;transition:var(--transition);outline:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--g3);box-shadow:0 0 0 3px rgba(76,175,80,.12)}
+.form-group textarea{resize:vertical;min-height:100px}
+.btn-submit{width:100%;background:var(--g2);color:var(--white);border:none;
+  padding:1rem;border-radius:8px;font-size:1rem;font-weight:600;cursor:pointer;
+  transition:var(--transition);display:flex;align-items:center;justify-content:center;gap:.5rem}
+.btn-submit:hover{background:var(--g1);transform:translateY(-1px)}
+.form-success{display:none;background:var(--gl);border:1px solid var(--g3);
+  border-radius:8px;padding:1rem;text-align:center;color:var(--g2);font-weight:500}
+
+/* ── FOOTER ── */
+footer{background:#111;color:#aaa;padding:3rem 2.5rem 1.5rem}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;max-width:1100px;margin:0 auto}
+.footer-brand p{font-size:.85rem;line-height:1.7;margin-top:.8rem;color:#888}
+.footer-col h4{font-family:'Poppins',sans-serif;color:var(--white);font-size:.9rem;margin-bottom:1rem}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:.5rem}
+.footer-col a{color:#888;text-decoration:none;font-size:.83rem;transition:var(--transition)}
+.footer-col a:hover{color:var(--g3)}
+.footer-bottom{text-align:center;margin-top:2.5rem;padding-top:1.5rem;
+  border-top:1px solid #222;font-size:.78rem;color:#666}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .hero-content,.about-grid,.citas-grid,.contact-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .values-grid{grid-template-columns:1fr 1fr}
+  .nav-links{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;
+    background:var(--g1);padding:1rem 2rem;gap:.5rem}
+  .nav-links.open{display:flex}
+  .hamburger{display:flex}
+  .hero-text h1{font-size:2.2rem}
+}
+@media(max-width:600px){
+  section{padding:3.5rem 1.2rem}
+  .form-row{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="navbar">
+  <a href="#hero" class="nav-brand">
+    <div class="logo">🎓</div>
+    <span>EduRed<sup>+</sup></span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#hero" class="active">Inicio</a></li>
+    <li><a href="#about">Nosotros</a></li>
+    <li><a href="#resources">Recursos</a></li>
+    <li><a href="#news">Noticias</a></li>
+    <li><a href="#gallery">Galería</a></li>
+    <li><a href="#citas">Citas</a></li>
+    <li><a href="#contact" class="nav-cta">Contáctanos</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-text">
+      <h1>Tu escuela en el<br><span>mundo digital</span></h1>
+      <p>EduRed+ conecta estudiantes, docentes y familias en una sola plataforma educativa. Accede a recursos, agenda citas, consulta noticias y mucho más.</p>
+      <div class="hero-btns">
+        <a href="#resources" class="btn btn-primary"><i class="fas fa-book-open"></i> Ver recursos</a>
+        <a href="#contact" class="btn btn-secondary"><i class="fas fa-envelope"></i> Contáctanos</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card"><div class="num">800+</div><div class="lbl">Estudiantes</div></div>
+        <div class="stat-card"><div class="num">50+</div><div class="lbl">Docentes</div></div>
+        <div class="stat-card"><div class="num">200+</div><div class="lbl">Recursos digitales</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="browser-mock">
+        <div class="browser-bar">
+          <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+          <div class="url-bar"><i class="fas fa-lock" style="color:#4caf50"></i> edured-plus.edu.co</div>
+        </div>
+        <div class="browser-content">
+          <h3>📚 Biblioteca Digital</h3>
+          <p>Guías, talleres y materiales por grado</p>
+          <div class="mini-cards">
+            <div class="mini-card">📐 Matemáticas<br><small>34 recursos</small></div>
+            <div class="mini-card">📖 Español<br><small>28 recursos</small></div>
+            <div class="mini-card">🔬 Ciencias<br><small>22 recursos</small></div>
+            <div class="mini-card">🌍 Sociales<br><small>19 recursos</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Quiénes somos</span>
+      <h2>Transformamos la educación con tecnología</h2>
+      <p>EduRed+ es la plataforma digital del colegio, diseñada para acercar la comunidad educativa y potenciar el aprendizaje.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <h3>Nuestra Misión</h3>
+        <p>Digitalizar los procesos académicos y comunicativos de la institución educativa, poniendo al alcance de toda la comunidad herramientas TIC modernas, seguras y fáciles de usar.</p>
+        <h3 style="margin-top:1rem">Nuestra Visión</h3>
+        <p>Para 2028, ser la plataforma educativa de referencia en transformación digital del Distrito Capital, impactando más de 5.000 estudiantes con una educación conectada y de calidad.</p>
+        <div class="values-grid">
+          <div class="value-card"><i class="fas fa-bolt"></i><h4>Innovación</h4></div>
+          <div class="value-card"><i class="fas fa-shield-halved"></i><h4>Seguridad</h4></div>
+          <div class="value-card"><i class="fas fa-users"></i><h4>Comunidad</h4></div>
+          <div class="value-card"><i class="fas fa-universal-access"></i><h4>Accesibilidad</h4></div>
+          <div class="value-card"><i class="fas fa-leaf"></i><h4>Sostenibilidad</h4></div>
+          <div class="value-card"><i class="fas fa-graduation-cap"></i><h4>Calidad</h4></div>
+        </div>
+      </div>
+      <div class="about-img">
+        <div class="big-icon">🏫</div>
+        <h3>Colegio EduRed+</h3>
+        <p>Bogotá D.C. · Colombia</p>
+        <br>
+        <p style="font-size:.85rem;max-width:260px">Comunidad educativa comprometida con la transformación digital y el aprendizaje del siglo XXI</p>
+        <br>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center">
+          <span style="background:rgba(255,255,255,.15);padding:.4rem .9rem;border-radius:20px;font-size:.8rem">🎖️ ISO 27001</span>
+          <span style="background:rgba(255,255,255,.15);padding:.4rem .9rem;border-radius:20px;font-size:.8rem">🔒 HTTPS</span>
+          <span style="background:rgba(255,255,255,.15);padding:.4rem .9rem;border-radius:20px;font-size:.8rem">📜 MEN</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── RESOURCES ── -->
+<section id="resources">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Biblioteca Digital</span>
+      <h2>Recursos Académicos Descargables</h2>
+      <p>Materiales de estudio organizados por grado y asignatura, disponibles para descargar en cualquier momento.</p>
+    </div>
+    <div class="tabs">
+      <button class="tab active" onclick="filterRes('all',this)">Todos</button>
+      <button class="tab" onclick="filterRes('mat',this)">Matemáticas</button>
+      <button class="tab" onclick="filterRes('esp',this)">Español</button>
+      <button class="tab" onclick="filterRes('cie',this)">Ciencias</button>
+      <button class="tab" onclick="filterRes('soc',this)">Sociales</button>
+      <button class="tab" onclick="filterRes('tic',this)">TIC</button>
+    </div>
+    <div class="resources-grid" id="resourcesGrid">
+      <div class="resource-card" data-cat="mat"><div class="icon"><i class="fas fa-square-root-variable"></i></div><h4>Guía de Álgebra – Grado 8°</h4><p>Ejercicios resueltos de ecuaciones lineales y sistemas de ecuaciones.</p><a href="#" class="download-btn" onclick="simDownload(event)"><i class="fas fa-download"></i> Descargar PDF</a></div>
+      <div class="resource-card" data-cat="mat"><div class="icon"><i class="fas fa-calculator"></i></div><h4>Taller de Geometría – Grado 9°</h4><p>Figuras, ángulos, perímetros y áreas con ejercicios prácticos.</p><a href="#" class="download-btn" onclick="simDownload(event)"><i class="fas fa-download"></i> Descargar PDF</a></div>
+      <div class="resource-card" data-cat="esp"><div class="icon"><i class="fas fa-book"></i></div><h4>Comprensión Lectora – Grado 7°</h4><p>Textos narrativos y preguntas de comprensión tipo ICFES.</p><a href="#" class="download-btn" onclick="simDownload(event)"><i class="fas fa-download"></i> Descargar PDF</a></div>
+      <div class="resource-card" data-cat="esp"><div class="icon"><i class="fas fa-pen-nib"></i></div><h4>Producción Escrita – Grado 10°</h4><p>Técnicas de escritura de ensayos y textos argumentativos.</p><a href="#" class="download-btn" onclick="simDownload(event)"><i class="fas fa-download"></i> Descargar PDF</a></div>
+      <div class="resource-card" data-cat="cie"><div class="icon"><i class="fas fa-flask"></i></div><h4>Biología Celular – Grado 9°</h4><p>Estructura celular, mitosis y meiosis con diagramas explicativos.</p><a href="#" class="download-btn" onclick="simDownload(event)"><i class="fas fa-download"></i> Descargar PDF</a></div>
+      <div class="resource-card" data-cat="cie"><div class="icon"><i class="fas fa-atom"></i></div><h4>Química Orgánica – Grado 11°</h4><p>Introducción a los hidrocarburos y compuestos orgánicos básicos.</p><a href="#" class="download-btn" onclick="simDownload(event)"><i class="fas fa-download"></i> Descargar PDF</a></div>
+      <div class="resource-card" data-cat="soc"><div class="icon"><i class="fas fa-globe-americas"></i></div><h4>Historia de Colombia – Grado 8°</h4><p>Resumen del siglo XIX colombiano, independencia y república.</p><a href="#" class="download-btn" onclick="simDownload(event)"><i class="fas fa-download"></i> Descargar PDF</a></div>
+      <div class="resource-card" data-cat="tic"><div class="icon"><i class="fas fa-laptop-code"></i></div><h4>Introducción a la Programación</h4><p>Conceptos básicos de lógica computacional y Scratch para principiantes.</p><a href="#" class="download-btn" onclick="simDownload(event)"><i class="fas fa-download"></i> Descargar PDF</a></div>
+      <div class="resource-card" data-cat="tic"><div class="icon"><i class="fas fa-wifi"></i></div><h4>Redes de Datos – Grado 10°</h4><p>Fundamentos de redes, topologías y modelo OSI explicado paso a paso.</p><a href="#" class="download-btn" onclick="simDownload(event)"><i class="fas fa-download"></i> Descargar PDF</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── NEWS ── -->
+<section id="news">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Actualidad</span>
+      <h2>Noticias Institucionales</h2>
+      <p>Mantente al día con los eventos, logros y novedades de nuestra comunidad educativa.</p>
+    </div>
+    <div class="news-grid">
+      <div class="news-card">
+        <div class="news-img" style="background:linear-gradient(135deg,#1B5E20,#4CAF50)">🏆</div>
+        <div class="news-body">
+          <span class="news-tag">Logros</span>
+          <h3>Estudiantes destacados en Olimpiadas de Matemáticas 2026</h3>
+          <p>Tres estudiantes de grado 11° obtuvieron medalla de oro en las olimpiadas distritales realizadas en la Universidad Nacional.</p>
+          <div class="news-meta"><i class="fas fa-calendar-alt"></i> 10 de marzo de 2026</div>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-img" style="background:linear-gradient(135deg,#0277BD,#29B6F6)">💻</div>
+        <div class="news-body">
+          <span class="news-tag">Tecnología</span>
+          <h3>Lanzamiento oficial de EduRed+: nuestra nueva plataforma digital</h3>
+          <p>La institución presenta su portal educativo con acceso a recursos, comunicación y seguimiento académico para toda la comunidad.</p>
+          <div class="news-meta"><i class="fas fa-calendar-alt"></i> 14 de marzo de 2026</div>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-img" style="background:linear-gradient(135deg,#E65100,#FF8F00)">📅</div>
+        <div class="news-body">
+          <span class="news-tag">Eventos</span>
+          <h3>Feria de Ciencias y Tecnología: inscripciones abiertas</h3>
+          <p>El colegio convoca a todos los estudiantes a participar en la feria anual con proyectos innovadores en ciencia y tecnología.</p>
+          <div class="news-meta"><i class="fas fa-calendar-alt"></i> 18 de marzo de 2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GALLERY ── -->
+<section id="gallery">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Multimedia</span>
+      <h2>Galería del Colegio</h2>
+      <p>Momentos especiales de nuestra comunidad educativa.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item" style="background:linear-gradient(135deg,#1B5E20,#4CAF50)">🎓<div class="gallery-label">Graduación 2025</div></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#0277BD,#29B6F6)">⚽<div class="gallery-label">Torneo Deportivo</div></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#6A1B9A,#AB47BC)">🎭<div class="gallery-label">Festival Cultural</div></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#E65100,#FF8F00)">🔬<div class="gallery-label">Laboratorio Ciencias</div></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#880E4F,#E91E63)">🎨<div class="gallery-label">Exposición de Arte</div></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#1565C0,#42A5F5)">💻<div class="gallery-label">Sala de Informática</div></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#2E7D32,#81C784)">📚<div class="gallery-label">Biblioteca Escolar</div></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#4E342E,#A1887F)">🏅<div class="gallery-label">Premios SABER</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CITAS ── -->
+<section id="citas">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Agenda tu cita</span>
+      <h2>Sistema de Citas Académicas</h2>
+      <p>Programa reuniones con docentes y coordinadores de manera fácil y rápida.</p>
+    </div>
+    <div class="citas-grid">
+      <div class="calendar-widget">
+        <div class="cal-header">
+          <button class="cal-nav" onclick="changeMonth(-1)">&#8249;</button>
+          <h3 id="calTitle">Marzo 2026</h3>
+          <button class="cal-nav" onclick="changeMonth(1)">&#8250;</button>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <p style="font-size:.78rem;color:var(--lgray);margin-top:.8rem;text-align:center">
+          <span style="display:inline-block;width:8px;height:8px;background:var(--amber);border-radius:50%;margin-right:4px"></span>
+          Días con citas disponibles
+        </p>
+      </div>
+      <div>
+        <div style="background:var(--white);border-radius:var(--radius);padding:1.8rem;box-shadow:var(--shadow)">
+          <h3 style="font-family:'Poppins',sans-serif;color:var(--g1);margin-bottom:1.3rem;font-size:1.1rem">
+            <i class="fas fa-calendar-check" style="color:var(--g3)"></i> Solicitar Cita
+          </h3>
+          <div class="form-group">
+            <label>Nombre del padre / estudiante</label>
+            <input type="text" placeholder="Tu nombre completo">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Docente / Área</label>
+              <select>
+                <option>Coordinación Académica</option>
+                <option>Matemáticas</option>
+                <option>Español y Literatura</option>
+                <option>Ciencias Naturales</option>
+                <option>Ciencias Sociales</option>
+                <option>Tecnología e Informática</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Fecha preferida</label>
+              <input type="date" min="2026-03-15">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Motivo de la cita</label>
+            <select>
+              <option>Seguimiento académico</option>
+              <option>Bajo rendimiento</option>
+              <option>Situación de convivencia</option>
+              <option>Entrega de boletín</option>
+              <option>Otro motivo</option>
+            </select>
+          </div>
+          <button class="btn-submit" onclick="simCita()"><i class="fas fa-check-circle"></i> Confirmar Cita</button>
+          <div class="form-success" id="citaSuccess">✅ ¡Cita solicitada! Recibirás confirmación por WhatsApp.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag" style="background:rgba(255,255,255,.15);color:var(--gm)">Comunícate con nosotros</span>
+      <h2 style="color:var(--white)">Formulario de Contacto</h2>
+      <p style="color:var(--gm)">¿Tienes preguntas? Escríbenos y te responderemos en menos de 24 horas.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Información de Contacto</h3>
+        <p>Estamos aquí para ayudarte. Puedes contactarnos por cualquiera de estos canales.</p>
+        <div class="contact-item"><i class="fas fa-map-marker-alt"></i> Bogotá D.C., Colombia</div>
+        <div class="contact-item"><i class="fas fa-phone"></i> (601) 234-5678</div>
+        <div class="contact-item"><i class="fas fa-envelope"></i> contacto@eduredplus.edu.co</div>
+        <div class="contact-item"><i class="fas fa-clock"></i> Lun–Vie: 7:00 AM – 5:00 PM</div>
+        <div class="social-links">
+          <a href="#" class="social-link" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link" title="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="https://wa.me/573001234567" class="social-link" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" class="social-link" title="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <div class="form-card">
+        <h3><i class="fas fa-paper-plane" style="color:var(--g3)"></i> Envíanos un mensaje</h3>
+        <div class="form-row">
+          <div class="form-group"><label>Nombre *</label><input type="text" placeholder="Tu nombre" id="cName"></div>
+          <div class="form-group"><label>Apellido *</label><input type="text" placeholder="Tu apellido" id="cLastname"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Correo *</label><input type="email" placeholder="correo@ejemplo.com" id="cEmail"></div>
+          <div class="form-group"><label>Teléfono</label><input type="tel" placeholder="Opcional" id="cPhone"></div>
+        </div>
+        <div class="form-group">
+          <label>Rol en la comunidad</label>
+          <select id="cRole">
+            <option>Padre de familia</option>
+            <option>Estudiante</option>
+            <option>Docente</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Asunto *</label>
+          <input type="text" placeholder="¿En qué podemos ayudarte?" id="cSubject">
+        </div>
+        <div class="form-group">
+          <label>Mensaje *</label>
+          <textarea placeholder="Escribe tu mensaje aquí..." id="cMessage"></textarea>
+        </div>
+        <button class="btn-submit" onclick="submitForm()"><i class="fas fa-paper-plane"></i> Enviar Mensaje</button>
+        <div class="form-success" id="formSuccess">✅ ¡Mensaje enviado! Nos comunicaremos contigo pronto.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span style="font-family:'Poppins',sans-serif;font-size:1.3rem;font-weight:700;color:#fff">EduRed<sup style="font-size:.6rem;color:#4caf50">+</sup></span>
+      <p>Plataforma de transformación digital educativa. Conectamos estudiantes, docentes y familias con las herramientas del siglo XXI.</p>
+      <p style="margin-top:.5rem;font-size:.75rem">Desarrollado por: Laura Camila Forero Pérez<br>PMA – SENA Gestión de Redes de Datos – Ficha 3335783</p>
+    </div>
+    <div class="footer-col">
+      <h4>Plataforma</h4>
+      <ul>
+        <li><a href="#about">Nosotros</a></li>
+        <li><a href="#resources">Recursos</a></li>
+        <li><a href="#news">Noticias</a></li>
+        <li><a href="#gallery">Galería</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Servicios</h4>
+      <ul>
+        <li><a href="#citas">Agendar cita</a></li>
+        <li><a href="#contact">Contacto</a></li>
+        <li><a href="#">Calificaciones</a></li>
+        <li><a href="#">Circulares</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Política de privacidad</a></li>
+        <li><a href="#">Tratamiento de datos</a></li>
+        <li><a href="#">Ley 1581/2012</a></li>
+        <li><a href="#">HTTPS seguro</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 EduRed+ | Proyecto de Transformación Digital Educativa | SENA – Centro de Tecnologías para la Construcción y la Madera
+  </div>
+</footer>
+
+<script>
+// ── Navigation ──
+function toggleMenu(){document.getElementById('navLinks').classList.toggle('open')}
+window.addEventListener('scroll',()=>{
+  const nav=document.getElementById('navbar');
+  nav.style.background=window.scrollY>50?'rgba(27,94,32,.97)':'var(--g1)';
+  document.querySelectorAll('.nav-links a').forEach(a=>{
+    const sec=document.querySelector(a.getAttribute('href'));
+    if(sec){
+      const r=sec.getBoundingClientRect();
+      if(r.top<=100&&r.bottom>=100)a.classList.add('active');else a.classList.remove('active');
+    }
+  });
+});
+
+// ── Resource filter ──
+function filterRes(cat,btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.resource-card').forEach(c=>{
+    c.style.display=(cat==='all'||c.dataset.cat===cat)?'block':'none';
+  });
+}
+
+// ── Simulated download ──
+function simDownload(e){
+  e.preventDefault();
+  const btn=e.currentTarget;
+  const orig=btn.innerHTML;
+  btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Descargando...';
+  setTimeout(()=>{btn.innerHTML='<i class="fas fa-check"></i> ¡Descargado!';
+    setTimeout(()=>{btn.innerHTML=orig},2000);},1200);
+}
+
+// ── Calendar ──
+let curDate=new Date(2026,2,1);
+function renderCal(){
+  const months=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  document.getElementById('calTitle').textContent=months[curDate.getMonth()]+' '+curDate.getFullYear();
+  const grid=document.getElementById('calGrid');
+  grid.innerHTML='';
+  ['D','L','M','X','J','V','S'].forEach(d=>{const el=document.createElement('div');el.className='cal-day-name';el.textContent=d;grid.appendChild(el);});
+  const first=new Date(curDate.getFullYear(),curDate.getMonth(),1).getDay();
+  const days=new Date(curDate.getFullYear(),curDate.getMonth()+1,0).getDate();
+  const evDays=[5,10,15,17,22,25,28];
+  for(let i=0;i<first;i++){const el=document.createElement('div');grid.appendChild(el);}
+  for(let d=1;d<=days;d++){
+    const el=document.createElement('div');el.className='cal-day';el.textContent=d;
+    const today=new Date();
+    if(curDate.getFullYear()===today.getFullYear()&&curDate.getMonth()===today.getMonth()&&d===today.getDate())el.classList.add('today');
+    if(evDays.includes(d))el.classList.add('has-event');
+    el.onclick=()=>{document.querySelectorAll('.cal-day').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');};
+    grid.appendChild(el);
+  }
+}
+function changeMonth(dir){curDate.setMonth(curDate.getMonth()+dir);renderCal();}
+renderCal();
+
+// ── Citas form ──
+function simCita(){
+  document.getElementById('citaSuccess').style.display='block';
+  setTimeout(()=>{document.getElementById('citaSuccess').style.display='none';},4000);
+}
+
+// ── Contact form ──
+function submitForm(){
+  const name=document.getElementById('cName').value;
+  const email=document.getElementById('cEmail').value;
+  const msg=document.getElementById('cMessage').value;
+  if(!name||!email||!msg){alert('Por favor completa los campos obligatorios (*)');return;}
+  const btn=document.querySelector('#contact .btn-submit');
+  btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Enviando...';
+  btn.disabled=true;
+  setTimeout(()=>{
+    btn.innerHTML='<i class="fas fa-paper-plane"></i> Enviar Mensaje';
+    btn.disabled=false;
+    document.getElementById('formSuccess').style.display='block';
+    ['cName','cLastname','cEmail','cPhone','cSubject','cMessage'].forEach(id=>{document.getElementById(id).value='';});
+    setTimeout(()=>{document.getElementById('formSuccess').style.display='none';},4000);
+  },1500);
+}
+</script>
+</body>
+</html>
